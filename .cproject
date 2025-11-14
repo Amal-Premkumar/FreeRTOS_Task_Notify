@@ -175,9 +175,6 @@
 					</folderInfo>
 					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.144002697.1654679470" name="stm32f4xx_dma2d.h" rcbsApplicability="disable" resourcePath="STM32_FreeRTOS_StdPeriph_Driver/inc/stm32f4xx_dma2d.h" toolsToInvoke=""/>
 					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.144002697.471985390" name="stm32f4xx_cryp.h" rcbsApplicability="disable" resourcePath="STM32_FreeRTOS_StdPeriph_Driver/inc/stm32f4xx_cryp.h" toolsToInvoke=""/>
-					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.144002697.128706860" name="syscalls.c" rcbsApplicability="disable" resourcePath="src/syscalls.c" toolsToInvoke="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.579497750.1142035406">
-						<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.579497750.1142035406" name="MCU/MPU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.579497750"/>
-					</fileInfo>
 					<sourceEntries>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="CMSIS"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="STM32_FreeRTOS_StdPeriph_Driver"/>
