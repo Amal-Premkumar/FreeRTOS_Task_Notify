@@ -1,0 +1,8 @@
+C:/Users/Amal/RTOS_workspace/FreeRTOS_task_notify/CMSIS/core/core_cm4.h:1800:26:ITM_SendChar	16	static,ignoring_inline_asm
+../src/task_notify.c:22:5:_write	32	static
+../src/task_notify.c:55:5:main	16	static
+../src/task_notify.c:79:6:LED_task_hndlr	32	static
+../src/task_notify.c:95:6:BTN_task_hndlr	24	static
+../src/task_notify.c:111:13:pvrt_stup_hdwr	8	static
+../src/task_notify.c:118:6:pvrt_gpio_setup	24	static
+../src/task_notify.c:142:6:rtos_delay	24	static
