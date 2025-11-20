@@ -175,6 +175,9 @@
 					</folderInfo>
 					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.144002697.1654679470" name="stm32f4xx_dma2d.h" rcbsApplicability="disable" resourcePath="STM32_FreeRTOS_StdPeriph_Driver/inc/stm32f4xx_dma2d.h" toolsToInvoke=""/>
 					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.144002697.471985390" name="stm32f4xx_cryp.h" rcbsApplicability="disable" resourcePath="STM32_FreeRTOS_StdPeriph_Driver/inc/stm32f4xx_cryp.h" toolsToInvoke=""/>
+					<fileInfo id="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.144002697.1475131208" name="main.c" rcbsApplicability="disable" resourcePath="src/main.c" toolsToInvoke="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.579497750.1253113933">
+						<tool id="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.579497750.1253113933" name="MCU/MPU GCC Compiler" superClass="com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.579497750"/>
+					</fileInfo>
 					<sourceEntries>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="CMSIS"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="STM32_FreeRTOS_StdPeriph_Driver"/>
@@ -182,7 +185,7 @@
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="ThirdParty"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="config"/>
 						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="inc"/>
-						<entry excluding="led_btn.c|main.c|stm32f4xx_it.c|sysmem.c|stm32f4xx_hal_timebase_tim.c|stm32f4xx_hal_msp.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="src"/>
+						<entry excluding="task_delete.c|task_notify.c|led_btn.c|stm32f4xx_it.c|sysmem.c|stm32f4xx_hal_timebase_tim.c|stm32f4xx_hal_msp.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="src"/>
 					</sourceEntries>
 				</configuration>
 			</storageModule>

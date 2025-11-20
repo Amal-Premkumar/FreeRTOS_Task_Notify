@@ -2,58 +2,94 @@
 #include <stdio.h>
 #include "stm32f4xx.h"
 #include "task.h"
+#include "queue.h"
+#include "semphr.h"
 
 
+#define queue_msg_size 30
+QueueHandle_t myqueue;
 
-TaskHandle_t vTask_handle1=NULL;
-TaskHandle_t vTask_handle2=NULL;
+SemaphoreHandle_t sync_semaphore;
 
-//task functions prototypes
-vTask1_handler(void *params);
-vTask2_handler(void * params);
-static void pvrt_stup_hdwr(void);
-#ifdef USE_SEMIHOSTING
-extern void initialise_monitor_handles(void);  // for semihosting
-#endif
-int main(void) {
+void task1(void *p);
+void task2(void *p);
+void task3(void *p);
+// Function that sends a character via ITM
+int _write(int file, char *ptr, int len)
+{
+    for (int i = 0; i < len; i++)
+    {
+        ITM_SendChar(*ptr++);
+    }
+    return len;
+}
 
-#ifdef USE_SEMIHOSTING
-	initialise_monitor_handles();
-	printf("initialzing rcc\n");
-#endif
+
+int main(void){
 	RCC_DeInit(); //this function makes HSI on, PLL off,system clk 16mhz
 
 	SystemCoreClockUpdate();
 
-	pvrt_stup_hdwr();
-
-	//create 2 tasks
-
-	xTaskCreate(vTask1_handler, "task1", configMINIMAL_STACK_SIZE, NULL, 0, &vTask_handle1);
-
-	xTaskCreate(vTask2_handler, "task2", configMINIMAL_STACK_SIZE, NULL, 0, &vTask_handle2);
+	myqueue = xQueueCreate(5 , queue_msg_size);
 
 
-	vTaskStartScheduler(); //what basically does is it'll start running each task for a set of time and shift to other task
+	sync_semaphore = xSemaphoreCreateBinary();
 
 
-    while(1); // Should never reach here
+	xTaskCreate(task1, "task1", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+	xTaskCreate(task2, "task2", configMINIMAL_STACK_SIZE, NULL, 2, NULL);
+	xTaskCreate(task3, "task3", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+
+	vTaskStartScheduler();
+	while(1);
 }
 
-vTask1_handler(void *params){
+void task1(void * p){
 
-while(1){
-	printf("task1 complied\n");
+	xSemaphoreTake(sync_semaphore,portMAX_DELAY); // this means,of available semaphore present take it and use it
+
+
+	char character_tx_buff[queue_msg_size];
+
+	sprintf(character_tx_buff,"message1-task1");
+	xQueueSend(myqueue,(void*) character_tx_buff,portMAX_DELAY);
+  																// task1 works at standard FIFO method
+	sprintf(character_tx_buff,"message2-task1");
+	xQueueSend(myqueue,(void*) character_tx_buff,portMAX_DELAY);
+
+	sprintf(character_tx_buff,"message3-task1");
+	xQueueSend(myqueue,(void*) character_tx_buff,portMAX_DELAY);
+
+	while(1){ vTaskDelay(200);}
 }
+
+void task2(void * p){
+	char character_tx2_buff[queue_msg_size];
+
+	sprintf(character_tx2_buff,"message1-task2");
+	xQueueSendToFront(myqueue,(void*) character_tx2_buff,portMAX_DELAY);
+
+
+	sprintf(character_tx2_buff,"message2-task2");
+	xQueueSendToFront(myqueue,(void*) character_tx2_buff,portMAX_DELAY);		//task2 works at LIFO method
+
+	sprintf(character_tx2_buff,"message3-task2");
+	xQueueSendToFront(myqueue,(void*) character_tx2_buff,portMAX_DELAY);
+
+	xSemaphoreGive(sync_semaphore);  // give the permission to take the available semaphore
+
+	while(1){ vTaskDelay(200); }
 }
+void task3(void *p){
 
-vTask2_handler(void * params){
+	char character_rx_buff[queue_msg_size];
 
-while(1){
-	printf("task2 complied\n");
-}
-}
+	while(1){
+		if(myqueue != 0){
+			if(xQueueReceive(myqueue, (void*) character_rx_buff, portMAX_DELAY)){
+				printf("message received:%s\n",character_rx_buff);
+			}
+		}
 
-static void pvrt_stup_hdwr(void){
-
+	}
 }

@@ -1,0 +1,6 @@
+C:/Users/Amal/RTOS_workspace/FreeRTOS_queuee/CMSIS/core/core_cm4.h:1800:26:ITM_SendChar	16	static,ignoring_inline_asm
+../src/main.c:18:5:_write	32	static
+../src/main.c:28:5:main	16	static
+../src/main.c:47:6:task1	48	static
+../src/main.c:66:6:task2	48	static
+../src/main.c:83:6:task3	48	static
